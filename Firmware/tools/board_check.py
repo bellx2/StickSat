@@ -314,7 +314,8 @@ def main():
         if args.expect_version:
             r.check("firmware version %s" % args.expect_version,
                     product.endswith("v" + args.expect_version), product)
-        r.check("serial number fsat-<chip id>", (usb.serial_number or "").startswith("fsat-"),
+        r.check("serial number fsat-<16-digit chip id>",
+                re.fullmatch(r"fsat-[0-9A-F]{16}", usb.serial_number or "") is not None,
                 str(usb.serial_number))
     else:
         print("  (USB descriptors not available for %s; identity checks skipped)" % link_port)

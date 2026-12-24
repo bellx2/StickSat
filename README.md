@@ -133,6 +133,9 @@ and `GPS_OVERRIDE` with a 1-octet payload `0x00`, which clears the override.
 
 With several boards on one host, select one for the attack scripts with
 `FLATSAT_SERIAL=fsat-<chip id>` (or `FLATSAT_PORT=<tty>`).
+On macOS the port name (`/dev/cu.usbmodem...`) follows the USB socket, not the
+board, so select by serial number: `FLATSAT_SERIAL` for the attack scripts,
+`--serial` for `board_check.py`.
 
 ## Screen pages
 

@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.2] - 2026-12-25
+
+### Fixed
+- The USB serial number is now the real chip id (`fsat-` plus 16 hex digits).
+  The pointer returned by `getChipID()` was printed as a number, so boards
+  running the same build shared one serial and could not be told apart.
+  Port names and `FLATSAT_SERIAL` / `--serial` values change after flashing
+- `board_check.py` checks the full serial number format, not just the `fsat-`
+  prefix, so it fails on boards that still run the affected firmware
+
 ## [1.3.1] - 2026-11-25
 
 ### Added

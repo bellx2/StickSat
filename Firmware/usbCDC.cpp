@@ -37,8 +37,8 @@ void obcSetupUSB(void) {
   // `system_profiler`/`lsusb` tells you what is on the board without
   // sending it a telecommand.
   static char serial_id[24];
-  snprintf(serial_id, sizeof(serial_id), "fsat-%llX",
-           (unsigned long long)rp2040.getChipID());
+  // getChipID() returns the id as a 16-digit hex string, not a number.
+  snprintf(serial_id, sizeof(serial_id), "fsat-%s", rp2040.getChipID());
 
   TinyUSBDevice.setID(0x239a, 0xcafe);
   TinyUSBDevice.setManufacturerDescriptor("Pwnsat");

@@ -124,6 +124,9 @@ JP-Bootcamp にない拡張: LCD 画面、センサーシミュレーション�
 
 1 台の PC に複数のボードをつなぐ場合は、攻撃スクリプトの対象を
 `FLATSAT_SERIAL=fsat-<チップID>` (または `FLATSAT_PORT=<tty>`) で指定する。
+macOS ではポート名 (`/dev/cu.usbmodem...`) が差し込み口によって変わり、ボードを
+区別できない。攻撃スクリプトは `FLATSAT_SERIAL`、`board_check.py` は `--serial` を
+使い、シリアル番号で指定する。
 
 ## 画面ページ
 
